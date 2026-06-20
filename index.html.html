@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Paradise Cove Resort & Spa — The Maldives</title>
+<meta name="description" content="Paradise Cove — a private island resort in the Maldives. Overwater villas, pristine beaches, world-class spa."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --teal:#0BBFBF;--teal-deep:#006E7F;--teal-light:#E0F7F7;
+  --white:#FFFFFF;--foam:#F4FEFF;--sand:#F9F3E8;
+  --gold:#C9973E;--gold2:#E4B55A;--gold-light:rgba(201,151,62,.12);
+  --ink:#1A2E35;--slate:#4A6572;--gray:#8FA3AC;
+  --line:rgba(11,191,191,.15);
+  --ff-d:'Cormorant Garamond',serif;--ff-b:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--ink);font-family:var(--ff-b);overflow-x:hidden;}
+::selection{background:var(--teal);color:var(--white);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--foam);}::-webkit-scrollbar-thumb{background:var(--teal);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--teal-deep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .8s,visibility .8s;}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-logo{font-family:var(--ff-d);font-size:2rem;font-style:italic;color:var(--white);letter-spacing:.04em;}
+.loader-sub{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);}
+.loader-wave{display:flex;gap:5px;align-items:flex-end;}
+.loader-wave span{display:block;width:4px;background:var(--gold2);border-radius:2px;animation:wave 1.2s ease-in-out infinite;}
+.loader-wave span:nth-child(2){animation-delay:.15s;}
+.loader-wave span:nth-child(3){animation-delay:.3s;}
+.loader-wave span:nth-child(4){animation-delay:.45s;}
+.loader-wave span:nth-child(5){animation-delay:.6s;}
+@keyframes wave{0%,100%{height:8px;}50%{height:26px;}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:80px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+#nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);box-shadow:0 1px 30px rgba(0,110,127,.1);}
+.brand{display:flex;align-items:center;gap:.8rem;cursor:pointer;}
+.brand-mark{width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-weight:600;color:var(--white);font-size:1rem;font-style:italic;box-shadow:0 4px 12px rgba(11,191,191,.35);}
+.brand-text{display:flex;flex-direction:column;line-height:1;}
+.brand-main{font-family:var(--ff-d);font-size:1.25rem;font-weight:600;color:var(--white);transition:color .4s;}
+.brand-sub{font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:.2rem;transition:color .4s;}
+#nav.scrolled .brand-main{color:var(--ink);}
+#nav.scrolled .brand-sub{color:var(--teal);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{font-size:.8rem;letter-spacing:.04em;color:rgba(255,255,255,.85);text-decoration:none;cursor:pointer;transition:color .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold2);}
+#nav.scrolled .nav-links a{color:var(--slate);}
+#nav.scrolled .nav-links a:hover,#nav.scrolled .nav-links a.active{color:var(--teal);}
+.nav-book{font-size:.78rem;padding:.6rem 1.5rem;background:var(--gold);color:var(--white);border:none;border-radius:30px;cursor:pointer;font-weight:600;font-family:var(--ff-b);transition:all .25s;box-shadow:0 4px 14px rgba(201,151,62,.3);}
+.nav-book:hover{background:var(--gold2);transform:translateY(-1px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{display:block;width:22px;height:1.5px;background:var(--white);transition:all .3s;}
+#nav.scrolled .ham span{background:var(--ink);}
+.mob-menu{display:none;position:fixed;top:80px;left:0;right:0;background:var(--white);padding:2rem 5%;border-bottom:1px solid var(--line);z-index:999;flex-direction:column;gap:1.3rem;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:.9rem;color:var(--ink);text-decoration:none;cursor:pointer;font-weight:500;}
+.mob-menu a:hover{color:var(--teal);}
+@media(max-width:900px){.nav-links{display:none;}.nav-book{display:none;}.ham{display:flex;}}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+.hero-scene{position:absolute;inset:0;z-index:0;}
+.hero-ocean{width:100%;height:100%;background:linear-gradient(180deg,#0096A6 0%,#00B5C8 30%,#0DD4E0 50%,#87E5EE 65%,#C5F5F8 72%,#F0FAFB 76%);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,80,96,.55) 0%,rgba(0,100,120,.3) 50%,rgba(0,60,80,.6) 100%);}
+.hero-sun{position:absolute;top:8%;right:12%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#FFE87A 0%,#FFD040 40%,rgba(255,200,30,.15) 70%,transparent 100%);box-shadow:0 0 80px rgba(255,215,0,.35);animation:sunpulse 6s ease-in-out infinite;}
+@keyframes sunpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;}
+.hero-content{position:relative;z-index:2;padding:0 6%;margin-top:-3rem;color:var(--white);}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem;}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold2);}
+.hero-title{font-family:var(--ff-d);font-size:clamp(3rem,8vw,6.5rem);font-weight:600;line-height:.96;letter-spacing:-.01em;margin-bottom:1.2rem;}
+.hero-title em{font-style:italic;font-weight:400;}
+.hero-sub{font-size:1rem;max-width:440px;line-height:1.8;opacity:.9;margin-bottom:2.5rem;}
+
+/* BOOKING DOCK — signature element: glass tray floating at horizon */
+.booking-dock{position:relative;z-index:3;margin:0 5%;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-radius:16px;padding:2rem 2.5rem;box-shadow:0 20px 60px rgba(0,80,96,.25),0 0 0 1px rgba(255,255,255,.5);display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:1.5rem;align-items:end;margin-top:2rem;}
+.bf-group{display:flex;flex-direction:column;gap:.5rem;}
+.bf-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-deep);font-weight:600;}
+.bf-input{background:var(--foam);border:1px solid var(--line);color:var(--ink);padding:.75rem 1rem;font-size:.9rem;font-family:var(--ff-b);outline:none;border-radius:10px;transition:border .25s;width:100%;}
+.bf-input:focus{border-color:var(--teal);}
+.bf-btn{padding:1.05rem 2.4rem;background:linear-gradient(135deg,var(--teal),var(--teal-deep));border:none;color:var(--white);border-radius:10px;cursor:pointer;font-weight:700;font-size:.9rem;font-family:var(--ff-b);white-space:nowrap;transition:all .25s;box-shadow:0 8px 24px rgba(11,191,191,.35);}
+.bf-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,191,191,.45);}
+@media(max-width:900px){.booking-dock{grid-template-columns:1fr 1fr;gap:1rem;}.booking-dock .bf-btn{grid-column:1/-1;}}
+@media(max-width:500px){.booking-dock{grid-template-columns:1fr;}}
+
+/* SECTION COMMON */
+.sec{padding:clamp(5rem,9vw,7.5rem) 6%;}
+.sec-center{text-align:center;}
+.sec-ey{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:.9rem;display:flex;align-items:center;gap:.8rem;}
+.sec-ey.ctr{justify-content:center;}
+.sec-ey::before{content:'';width:26px;height:1.5px;background:var(--teal);}
+.sec-ey.ctr::before{display:none;}
+.sec-title{font-family:var(--ff-d);font-size:clamp(2.2rem,4vw,3.3rem);font-weight:600;line-height:1.14;color:var(--ink);margin-bottom:1rem;}
+.sec-title em{font-style:italic;color:var(--teal-deep);}
+.sec-sub{color:var(--slate);font-size:.95rem;line-height:1.85;max-width:560px;}
+.sec-sub.ctr{margin:0 auto;}
+.gold-divider{width:50px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.2rem 0 1.8rem;}
+.gold-divider.ctr{margin:1.2rem auto 1.8rem;}
+
+/* ROOMS */
+.room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem;}
+.room-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,110,127,.08);transition:all .35s;cursor:pointer;}
+.room-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,110,127,.15);}
+.room-visual{height:240px;position:relative;overflow:hidden;}
+.room-visual svg{transition:transform .5s;}
+.room-card:hover .room-visual svg{transform:scale(1.06);}
+.room-tag{position:absolute;top:1.2rem;left:1.2rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:30px;padding:.4rem 1rem;font-size:.68rem;letter-spacing:.08em;font-weight:600;color:var(--teal-deep);}
+.room-body{padding:1.8rem;}
+.room-name{font-family:var(--ff-d);font-size:1.35rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;}
+.room-desc{font-size:.85rem;color:var(--slate);line-height:1.7;margin-bottom:1.3rem;}
+.room-features{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.rf{font-size:.72rem;color:var(--teal-deep);background:var(--teal-light);padding:.3rem .7rem;border-radius:30px;}
+.room-footer{display:flex;align-items:center;justify-content:space-between;}
+.room-price{font-family:var(--ff-d);font-size:1.4rem;font-weight:600;color:var(--teal-deep);}
+.room-price small{font-size:.7rem;font-style:italic;color:var(--gray);font-family:var(--ff-b);}
+.btn-book-room{font-size:.75rem;padding:.65rem 1.4rem;background:var(--gold);color:var(--white);border:none;border-radius:30px;cursor:pointer;font-weight:600;font-family:var(--ff-b);transition:all .25s;}
+.btn-book-room:hover{background:var(--gold2);}
+
+/* ACTIVITIES */
+.activities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem;}
+.activity-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;}
+.activity-visual{height:280px;position:relative;}
+.activity-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,60,80,.82) 0%,transparent 55%);}
+.activity-body{position:absolute;bottom:0;left:0;right:0;padding:1.6rem;}
+.activity-name{font-family:var(--ff-d);font-size:1.3rem;font-weight:600;color:var(--white);margin-bottom:.3rem;}
+.activity-desc{font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;}
+.activity-card:hover .activity-visual svg{transform:scale(1.08);transition:transform .5s;}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,220px);gap:8px;margin-top:2.5rem;}
+.g-item{border-radius:10px;overflow:hidden;cursor:pointer;position:relative;}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.g-item:nth-child(5){grid-column:span 2;}
+.g-item svg{transition:transform .5s;}
+.g-item:hover svg{transform:scale(1.08);}
+.g-overlay{position:absolute;inset:0;background:rgba(0,60,80,0);transition:background .3s;}
+.g-item:hover .g-overlay{background:rgba(0,60,80,.2);}
+@media(max-width:860px){.gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,180px);}.g-item:nth-child(1){grid-column:span 2;grid-row:span 1;}.g-item:nth-child(5){grid-column:span 1;}}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.6rem;margin-top:3rem;}
+.review-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:2rem;transition:box-shadow .3s;}
+.review-card:hover{box-shadow:0 12px 35px rgba(11,191,191,.1);}
+.stars{color:var(--gold);font-size:.85rem;letter-spacing:.04em;margin-bottom:1rem;}
+.review-card p{font-family:var(--ff-d);font-style:italic;font-size:.95rem;color:var(--ink);line-height:1.85;margin-bottom:1.4rem;}
+.rev-person{display:flex;align-items:center;gap:.9rem;}
+.rev-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.rev-name{font-size:.88rem;font-weight:600;color:var(--ink);}
+.rev-origin{font-size:.72rem;color:var(--gray);}
+
+/* BOOKING PAGE */
+.booking-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+.booking-info h3{font-family:var(--ff-d);font-size:1.8rem;font-weight:600;margin-bottom:1rem;}
+.booking-includes{display:flex;flex-direction:column;gap:.7rem;margin-top:1.8rem;}
+.bi-item{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--slate);}
+.bi-icon{width:30px;height:30px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.book-form{background:var(--foam);border:1px solid var(--line);border-radius:16px;padding:2.8rem;}
+.fg{margin-bottom:1.3rem;}
+.fg label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:.55rem;font-weight:600;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--white);border:1px solid var(--line);color:var(--ink);padding:.85rem 1rem;font-size:.9rem;font-family:var(--ff-b);outline:none;border-radius:10px;transition:border .25s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.bk-submit{width:100%;padding:1.1rem;background:linear-gradient(135deg,var(--teal),var(--teal-deep));border:none;color:var(--white);font-size:.88rem;font-weight:700;border-radius:10px;cursor:pointer;font-family:var(--ff-b);transition:all .25s;margin-top:.5rem;}
+.bk-submit:hover{box-shadow:0 10px 28px rgba(11,191,191,.35);transform:translateY(-2px);}
+.bk-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+@media(max-width:880px){.booking-grid{grid-template-columns:1fr;}.fg-row{grid-template-columns:1fr;}}
+
+/* CONTACT */
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem;}
+.contact-card{background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:2rem;text-align:center;transition:all .3s;}
+.contact-card:hover{border-color:var(--teal);transform:translateY(-4px);}
+.cc-icon{font-size:1.8rem;margin-bottom:.9rem;}
+.cc-title{font-family:var(--ff-d);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;}
+.cc-detail{font-size:.85rem;color:var(--slate);line-height:1.7;}
+.cc-detail a{color:var(--teal-deep);text-decoration:none;font-weight:600;}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,40,55,.92);z-index:9990;align-items:center;justify-content:center;}
+#lightbox.open{display:flex;}
+#lb-close{position:absolute;top:1.5rem;right:2rem;font-size:1.8rem;color:white;cursor:pointer;background:none;border:none;}
+#lb-img{max-width:90vw;max-height:88vh;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--ink);color:var(--white);border-left:4px solid var(--teal);padding:1.1rem 1.6rem;border-radius:10px;z-index:9000;transform:translateX(120%);transition:transform .35s;max-width:300px;}
+#toast.show{transform:translateX(0);}
+.t-title{font-weight:700;margin-bottom:.2rem;font-size:.9rem;}
+.t-msg{font-size:.78rem;opacity:.8;}
+
+/* FOOTER */
+footer{background:var(--teal-deep);color:rgba(255,255,255,.9);padding:4.5rem 6% 2rem;}
+.ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.ft-brand{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+.ft-brand-name{font-family:var(--ff-d);font-size:1.3rem;font-weight:600;}
+.ft-desc{font-size:.83rem;opacity:.7;line-height:1.8;max-width:260px;}
+.ft-social{display:flex;gap:.8rem;margin-top:1.4rem;}
+.ft-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);text-decoration:none;font-size:.78rem;transition:all .25s;}
+.ft-social a:hover{border-color:var(--gold2);color:var(--gold2);}
+.ft-col h4{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.2rem;font-weight:600;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.ft-col ul li a{font-size:.85rem;color:rgba(255,255,255,.75);text-decoration:none;cursor:pointer;transition:color .2s;}
+.ft-col ul li a:hover{color:var(--gold2);}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.75rem;opacity:.6;}
+@media(max-width:780px){.ft-grid{grid-template-columns:1fr 1fr;}.ft-brand-col{grid-column:1/-1;}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s;}
+.rv.in{opacity:1;transform:translateY(0);}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .7s,transform .7s;}
+.rv-l.in{opacity:1;transform:translateX(0);}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .7s,transform .7s;}
+.rv-r.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+/* STRIP */
+.amenity-strip{background:var(--teal-deep);padding:2.5rem 6%;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;}
+.am-item{display:flex;align-items:center;gap:.8rem;color:rgba(255,255,255,.9);}
+.am-icon{font-size:1.3rem;}
+.am-text{font-size:.82rem;letter-spacing:.06em;}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Paradise Cove</div>
+  <div class="loader-sub">Resort & Spa</div>
+  <div class="loader-wave"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><div class="t-title" id="tt"></div><div class="t-msg" id="tm"></div></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLB()">✕</button>
+  <div id="lb-img"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brand" onclick="go('home')">
+    <div class="brand-mark">PC</div>
+    <div class="brand-text"><div class="brand-main">Paradise Cove</div><div class="brand-sub">Resort & Spa · Maldives</div></div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="go('home')" data-pg="home">Home</a></li>
+    <li><a onclick="go('rooms')" data-pg="rooms">Rooms & Villas</a></li>
+    <li><a onclick="go('activities')" data-pg="activities">Activities</a></li>
+    <li><a onclick="go('gallery')" data-pg="gallery">Gallery</a></li>
+    <li><a onclick="go('reviews')" data-pg="reviews">Reviews</a></li>
+    <li><a onclick="go('contact')" data-pg="contact">Contact</a></li>
+  </ul>
+  <button class="nav-book" onclick="go('booking')">Book Your Stay</button>
+  <div class="ham" id="ham" onclick="togMob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mob">
+  <a onclick="go('home');closeMob()">Home</a>
+  <a onclick="go('rooms');closeMob()">Rooms & Villas</a>
+  <a onclick="go('activities');closeMob()">Activities</a>
+  <a onclick="go('gallery');closeMob()">Gallery</a>
+  <a onclick="go('reviews');closeMob()">Reviews</a>
+  <a onclick="go('contact');closeMob()">Contact</a>
+  <a onclick="go('booking');closeMob()" style="color:var(--teal);font-weight:700;">Book Now</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-scene">
+      <div class="hero-ocean"></div>
+      <div class="hero-sun"></div>
+      <!-- Animated wave SVG -->
+      <svg class="hero-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;right:0;height:140px;">
+        <path d="M0,80 C240,140 480,20 720,80 C960,140 1200,20 1440,80 L1440,140 L0,140 Z" fill="rgba(255,255,255,0.08)"/>
+        <path d="M0,100 C200,50 400,130 600,95 C800,60 1000,120 1200,90 C1300,75 1370,100 1440,95 L1440,140 L0,140 Z" fill="rgba(255,255,255,0.06)"/>
+      </svg>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content rv">
+      <div class="hero-eyebrow">Private Island · Maldives</div>
+      <h1 class="hero-title">Where the ocean<br>is your <em>backyard</em>.</h1>
+      <p class="hero-sub">Forty overwater villas, untouched coral reefs, and a calm so complete you can hear the tide breathing. Paradise Cove is the Maldives without compromise.</p>
+    </div>
+    <div class="booking-dock rv d2">
+      <div class="bf-group">
+        <div class="bf-label">Check In</div>
+        <input type="date" class="bf-input" id="dock-in"/>
+      </div>
+      <div class="bf-group">
+        <div class="bf-label">Check Out</div>
+        <input type="date" class="bf-input" id="dock-out"/>
+      </div>
+      <div class="bf-group">
+        <div class="bf-label">Guests</div>
+        <select class="bf-input" id="dock-guests">
+          <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option>
+        </select>
+      </div>
+      <div class="bf-group">
+        <div class="bf-label">Room Type</div>
+        <select class="bf-input" id="dock-type">
+          <option>Any Room</option><option>Beach Villa</option><option>Overwater Villa</option><option>Private Lagoon Villa</option>
+        </select>
+      </div>
+      <button class="bf-btn" onclick="quickSearch()">Search Availability →</button>
+    </div>
+  </section>
+
+  <div class="amenity-strip">
+    <div class="am-item"><span class="am-icon">🌊</span><span class="am-text">Private Beach</span></div>
+    <div class="am-item"><span class="am-icon">🤿</span><span class="am-text">Coral Reef Diving</span></div>
+    <div class="am-item"><span class="am-icon">🍽️</span><span class="am-text">3 Restaurants</span></div>
+    <div class="am-item"><span class="am-icon">🧖</span><span class="am-text">Overwater Spa</span></div>
+    <div class="am-item"><span class="am-icon">🛥️</span><span class="am-text">Seaplane Transfers</span></div>
+  </div>
+
+  <!-- ROOMS PREVIEW -->
+  <section class="sec" style="background:var(--sand);">
+    <div class="sec-ey rv">Rooms & Villas</div>
+    <h2 class="sec-title rv">A villa for every kind<br>of <em>escape</em></h2>
+    <p class="sec-sub rv d1">From sunrise beach villas to overwater sanctuaries — each one designed to dissolve the boundary between inside and ocean.</p>
+    <div class="room-grid rv d2" id="homeRooms"></div>
+    <div style="text-align:center;margin-top:2.5rem;" class="rv">
+      <button class="btn-book-room" onclick="go('rooms')" style="padding:.9rem 2rem;font-size:.82rem;">View All Rooms & Villas →</button>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES PREVIEW -->
+  <section class="sec">
+    <div class="sec-center">
+      <div class="sec-ey ctr rv">On the Island</div>
+      <h2 class="sec-title rv">Life <em>underwater</em> and above it</h2>
+      <p class="sec-sub ctr rv d1">From dolphin watching at dawn to rooftop stargazing at midnight — every hour here has a flavour.</p>
+    </div>
+    <div class="activities-grid rv d2" id="homeActivities"></div>
+    <div style="text-align:center;margin-top:2.5rem;" class="rv">
+      <button class="nav-book" onclick="go('activities')" style="padding:.9rem 2rem;">Explore All Activities</button>
+    </div>
+  </section>
+
+  <!-- REVIEW PREVIEW -->
+  <section class="sec" style="background:var(--foam);">
+    <div class="sec-center">
+      <div class="sec-ey ctr rv">Guest Reviews</div>
+      <h2 class="sec-title rv">They came for a week.<br>They <em>stayed forever</em>.</h2>
+    </div>
+    <div class="reviews-grid rv d1" id="homeReviews"></div>
+    <div style="text-align:center;margin-top:2.5rem;" class="rv">
+      <button class="btn-book-room" onclick="go('reviews')" style="padding:.9rem 2rem;font-size:.82rem;">Read All Reviews</button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec" style="background:var(--teal-deep);text-align:center;color:var(--white);">
+    <div class="rv">
+      <div class="sec-ey ctr" style="color:var(--gold2);">The Maldives, Reserved For You</div>
+      <h2 class="sec-title" style="color:var(--white);">Forty villas.<br>One <em>address</em>.</h2>
+      <p style="font-size:.95rem;opacity:.8;max-width:440px;margin:0 auto 2rem;line-height:1.8;">Paradise Cove takes no more than eighty guests at a time. Book early — seasons fill months ahead.</p>
+      <button class="bf-btn" onclick="go('booking')" style="margin-top:.5rem;">Reserve Your Villa →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-grid">
+      <div class="ft-brand-col">
+        <div class="ft-brand"><div class="brand-mark">PC</div><div class="ft-brand-name">Paradise Cove</div></div>
+        <p class="ft-desc">A private island resort in the Maldives — forty villas, one coral reef, and a calm that stays with you.</p>
+        <div class="ft-social">
+          <a href="https://instagram.com" target="_blank" rel="noopener">IG</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">FB</a>
+          <a href="https://wa.me/19601234567" target="_blank" rel="noopener">WA</a>
+        </div>
+      </div>
+      <div class="ft-col"><h4>Stay</h4><ul>
+        <li><a onclick="go('rooms')">Rooms & Villas</a></li><li><a onclick="go('booking')">Book Now</a></li>
+        <li><a onclick="go('activities')">Activities</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Explore</h4><ul>
+        <li><a onclick="go('gallery')">Gallery</a></li><li><a onclick="go('reviews')">Reviews</a></li>
+        <li><a onclick="go('contact')">Contact</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul>
+        <li><a href="tel:+19601234567">+1 (960) 123-4567</a></li>
+        <li><a href="mailto:stay@paradisecove.mv">stay@paradisecove.mv</a></li>
+      </ul></div>
+    </div>
+    <div class="ft-bottom"><p>© 2025 Paradise Cove Resort & Spa. All Rights Reserved.</p><p>North Malé Atoll, Maldives</p></div>
+  </footer>
+</div>
+
+<!-- ═══════════ ROOMS ═══════════ -->
+<div class="page" id="page-rooms">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-ey rv">All Accommodations</div>
+    <h2 class="sec-title rv">Choose your <em>paradise</em></h2>
+    <p class="sec-sub rv d1">Each villa is a private sanctuary, designed around the natural light, breeze, and colour of the Maldivian ocean.</p>
+    <div class="room-grid rv d2" id="allRooms"></div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p><button class="nav-book" onclick="go('booking')">Book Now</button></div></footer>
+</div>
+
+<!-- ═══════════ ACTIVITIES ═══════════ -->
+<div class="page" id="page-activities">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-center">
+      <div class="sec-ey ctr rv">On The Island</div>
+      <h2 class="sec-title rv">Every <em>hour</em> here is an activity</h2>
+      <p class="sec-sub ctr rv d1">Dive, paddle, sail, or do absolutely nothing — all equally acceptable at Paradise Cove.</p>
+    </div>
+    <div class="activities-grid rv d2" id="allActivities"></div>
+  </section>
+  <section class="sec" style="background:var(--sand);">
+    <div class="rv" style="text-align:center;">
+      <div class="sec-ey ctr">Spa & Wellness</div>
+      <h2 class="sec-title">Treatments over the <em>water</em></h2>
+      <p class="sec-sub ctr" style="margin-bottom:2rem;">Our overwater spa uses sea kelp, volcanic clay, and organic coconut oil — all sourced from the region.</p>
+      <button class="bf-btn" onclick="go('booking')">Reserve a Treatment →</button>
+    </div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p></div></footer>
+</div>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<div class="page" id="page-gallery">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-ey rv">Photo Gallery</div>
+    <h2 class="sec-title rv">The island, <em>as it is</em></h2>
+    <p class="sec-sub rv d1">Every image here is taken on property — no filters, no lighting rigs. What you see is what you'll find.</p>
+    <div class="gallery-grid rv d2" id="fullGallery"></div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p></div></footer>
+</div>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<div class="page" id="page-reviews">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-center">
+      <div class="sec-ey ctr rv">4.97 · Exceptional</div>
+      <h2 class="sec-title rv">What our guests <em>remember</em></h2>
+      <p class="sec-sub ctr rv d1">A few words from people who came to relax and left changed.</p>
+    </div>
+    <div class="reviews-grid rv d2" id="allReviews"></div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p></div></footer>
+</div>
+
+<!-- ═══════════ BOOKING ═══════════ -->
+<div class="page" id="page-booking">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-ey rv">Reservations</div>
+    <h2 class="sec-title rv">Reserve your <em>villa</em></h2>
+    <p class="sec-sub rv d1">Our reservations team will confirm your booking within 12 hours with a full itinerary and transfer options.</p>
+    <div class="booking-grid rv d2" style="margin-top:3rem;">
+      <div>
+        <h3 style="font-family:var(--ff-d);font-size:1.8rem;font-weight:600;margin-bottom:1rem;">What's included<br>in every stay</h3>
+        <div class="booking-includes">
+          <div class="bi-item"><div class="bi-icon">✈️</div>Seaplane or speedboat transfer from Malé</div>
+          <div class="bi-item"><div class="bi-icon">🍳</div>Full breakfast daily for all guests</div>
+          <div class="bi-item"><div class="bi-icon">🤿</div>One complimentary snorkelling excursion</div>
+          <div class="bi-item"><div class="bi-icon">🧖</div>60-minute spa treatment per villa per stay</div>
+          <div class="bi-item"><div class="bi-icon">🛶</div>Non-motorised water sports (kayak, paddleboard)</div>
+          <div class="bi-item"><div class="bi-icon">🐠</div>Guided reef walk with a marine biologist</div>
+        </div>
+      </div>
+      <div class="book-form">
+        <h3 style="font-family:var(--ff-d);font-size:1.4rem;font-weight:600;margin-bottom:.4rem;">Make a reservation</h3>
+        <p style="font-size:.82rem;color:var(--slate);margin-bottom:1.8rem;">Full payment is only charged at check-in. Free cancellation up to 30 days before arrival.</p>
+        <div class="fg-row">
+          <div class="fg"><label>First Name *</label><input type="text" id="bk-fn" placeholder="First name"/></div>
+          <div class="fg"><label>Last Name *</label><input type="text" id="bk-ln" placeholder="Last name"/></div>
+        </div>
+        <div class="fg"><label>Email *</label><input type="email" id="bk-email" placeholder="you@example.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="bk-phone" placeholder="+1 (000) 000-0000"/></div>
+        <div class="fg-row">
+          <div class="fg"><label>Check In *</label><input type="date" id="bk-in"/></div>
+          <div class="fg"><label>Check Out *</label><input type="date" id="bk-out"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Guests</label>
+            <select id="bk-guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
+          </div>
+          <div class="fg"><label>Room Type *</label>
+            <select id="bk-type"><option value="">Select...</option><option>Beach Villa</option><option>Overwater Villa</option><option>Private Lagoon Villa</option><option>Presidential Suite</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Special Requests</label><textarea id="bk-notes" placeholder="Dietary requirements, anniversary, honeymoon?" style="min-height:80px;resize:vertical;"></textarea></div>
+        <button class="bk-submit" id="bkSubmit" onclick="submitBooking()">Confirm Reservation →</button>
+        <p style="font-size:.72rem;color:var(--gray);text-align:center;margin-top:.9rem;">We respond within 12 hours with your booking confirmation.</p>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p></div></footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div class="page" id="page-contact">
+  <div style="height:80px;background:var(--teal-deep);"></div>
+  <section class="sec">
+    <div class="sec-ey rv">Get in Touch</div>
+    <h2 class="sec-title rv">We're always <em>here</em></h2>
+    <p class="sec-sub rv d1">24-hour concierge for guests, and a reservations team that answers every enquiry the same day.</p>
+    <div class="contact-cards rv d2">
+      <div class="contact-card"><div class="cc-icon">📞</div><div class="cc-title">Phone</div><div class="cc-detail"><a href="tel:+19601234567">+1 (960) 123-4567</a></div></div>
+      <div class="contact-card"><div class="cc-icon">✉️</div><div class="cc-title">Email</div><div class="cc-detail"><a href="mailto:stay@paradisecove.mv">stay@paradisecove.mv</a></div></div>
+      <div class="contact-card"><div class="cc-icon">📍</div><div class="cc-title">Location</div><div class="cc-detail">North Malé Atoll,<br>Republic of Maldives</div></div>
+      <div class="contact-card"><div class="cc-icon">🕐</div><div class="cc-title">Concierge Hours</div><div class="cc-detail">24 hours, every day</div></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" class="rv">
+      <button class="bf-btn" onclick="go('booking')">Make a Reservation →</button>
+    </div>
+  </section>
+  <footer><div class="ft-bottom" style="background:var(--teal-deep);padding:1.5rem 6%;"><p style="color:rgba(255,255,255,.7);">© 2025 Paradise Cove Resort & Spa.</p></div></footer>
+</div>
+
+<script>
+/* ══════════════ RICH SVG SCENE ILLUSTRATORS ══════════════ */
+function beachScene(id){
+  return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0096A6"/><stop offset="100%" stop-color="#87E5EE"/></linearGradient>
+  <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00B5C8"/><stop offset="100%" stop-color="#0DD4E0"/></linearGradient></defs>
+  <rect width="400" height="170" fill="url(#sky${id})"/>
+  <circle cx="340" cy="40" r="24" fill="#FFE87A" opacity="0.85"/>
+  <ellipse cx="200" cy="170" rx="250" ry="30" fill="url(#sea${id})"/>
+  <rect x="0" y="185" width="400" height="95" fill="#F5E6C0"/>
+  <rect x="0" y="170" width="400" height="22" fill="#0DD4E0" opacity="0.7"/>
+  <ellipse cx="130" cy="210" rx="35" ry="8" fill="#E8D48A" opacity="0.6"/>
+  <rect x="240" y="155" width="4" height="55" fill="#A0784A"/>
+  <ellipse cx="260" cy="145" rx="30" ry="12" fill="#5AB54A" opacity="0.9"/>
+  <ellipse cx="240" cy="150" rx="22" ry="9" fill="#4A9A3A" opacity="0.9"/>
+  <path d="M80 200 Q90 185 100 195 Q110 180 120 190" stroke="#E0C060" stroke-width="2" fill="none"/>
+  <circle cx="60" cy="175" r="2" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="150" cy="160" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="300" cy="155" r="2" fill="#FFFFFF" opacity="0.6"/>
+  </svg>`;
+}
+function overwaterScene(id){
+  return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <defs><linearGradient id="osky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#006E7F"/><stop offset="100%" stop-color="#0BBFBF"/></linearGradient></defs>
+  <rect width="400" height="140" fill="url(#osky${id})"/>
+  <rect x="0" y="140" width="400" height="140" fill="#0DD4E0" opacity="0.9"/>
+  <path d="M0 155 C80 145 160 165 240 152 C320 139 360 158 400 150 L400 140 L0 140Z" fill="#87E5EE" opacity="0.5"/>
+  <rect x="130" y="100" width="140" height="65" rx="4" fill="#F9F3E8"/>
+  <rect x="145" y="90" width="110" height="16" rx="3" fill="#C9973E" opacity="0.9"/>
+  <rect x="175" y="108" width="20" height="28" fill="#7BCECC"/>
+  <rect x="210" y="108" width="20" height="28" fill="#7BCECC"/>
+  <rect x="160" y="115" width="80" height="50" fill="#E8DCC8"/>
+  <rect x="125" y="165" width="150" height="8" rx="3" fill="#B8901C" opacity="0.7"/>
+  <line x1="200" y1="173" x2="200" y2="210" stroke="#8A6420" stroke-width="4"/>
+  <ellipse cx="200" cy="195" rx="40" ry="6" fill="rgba(0,80,96,.3)"/>
+  <circle cx="60" cy="40" r="22" fill="#FFE87A" opacity="0.8"/>
+  </svg>`;
+}
+function poolScene(id){
+  return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <rect width="400" height="280" fill="#E8F8F8"/>
+  <rect x="40" y="80" width="320" height="140" rx="20" fill="#0BBFBF" opacity="0.85"/>
+  <path d="M40 110 C120 100 200 120 280 105 C340 94 380 108 400 105 L400 80 L40 80Z" fill="#7BDEDF" opacity="0.5"/>
+  <ellipse cx="200" cy="220" rx="170" ry="12" fill="#C9E8E8" opacity="0.7"/>
+  <rect x="30" y="75" width="340" height="10" rx="5" fill="#E4B55A"/>
+  <rect x="30" y="210" width="340" height="10" rx="5" fill="#E4B55A"/>
+  <rect x="340" y="60" width="10" height="35" fill="#D0C0A0"/>
+  <rect x="330" y="58" width="30" height="6" rx="3" fill="#E4B55A"/>
+  <circle cx="110" cy="155" r="18" fill="#FFFFFF" opacity="0.3"/>
+  <circle cx="290" cy="135" r="14" fill="#FFFFFF" opacity="0.25"/>
+  <rect x="45" y="240" width="310" height="20" fill="#F0E8D0" rx="4"/>
+  </svg>`;
+}
+function villaScene(id){
+  return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <rect width="400" height="145" fill="#87E5EE"/>
+  <rect x="0" y="145" width="400" height="135" fill="#F9F3E8"/>
+  <rect x="70" y="80" width="260" height="110" rx="4" fill="#F5EDE0"/>
+  <path d="M55 82 L200 30 L345 82Z" fill="#E4B55A"/>
+  <rect x="170" y="130" width="60" height="60" fill="#9DC8C8"/>
+  <rect x="90" y="110" width="38" height="32" rx="2" fill="#9DC8C8"/>
+  <rect x="272" y="110" width="38" height="32" rx="2" fill="#9DC8C8"/>
+  <circle cx="80" cy="185" r="20" fill="#5AB54A" opacity="0.8"/>
+  <rect x="76" y="185" width="8" height="35" fill="#5A4530"/>
+  <circle cx="320" cy="175" r="24" fill="#5AB54A" opacity="0.8"/>
+  <rect x="315" y="175" width="8" height="40" fill="#5A4530"/>
+  <rect x="60" y="225" width="280" height="12" fill="#E0D8C0" rx="3"/>
+  </svg>`;
+}
+function oceanScene(id){
+  return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <defs><linearGradient id="hog${id}" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#FFD060"/><stop offset="40%" stop-color="#FF7020" stop-opacity="0.6"/><stop offset="100%" stop-color="#0096A6"/></linearGradient></defs>
+  <rect width="400" height="280" fill="url(#hog${id})"/>
+  <circle cx="200" cy="90" r="55" fill="#FFE87A" opacity="0.9"/>
+  <ellipse cx="200" cy="200" rx="220" ry="80" fill="#0096A6" opacity="0.9"/>
+  <ellipse cx="200" cy="210" rx="220" ry="70" fill="#00B5C8"/>
+  <path d="M0 190 C60 175 120 195 180 182 C240 169 300 188 360 178 C380 174 395 180 400 177 L400 280 L0 280Z" fill="#0BBFBF" opacity="0.8"/>
+  <path d="M0 215 C80 200 160 220 240 208 C310 197 360 212 400 205 L400 280 L0 280Z" fill="#0DD4E0" opacity="0.6"/>
+  <circle cx="60" cy="165" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="180" cy="158" r="2" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="310" cy="168" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+  </svg>`;
+}
+function personSVG(bg){
+  return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><rect width="60" height="60" fill="${bg}" rx="50"/><circle cx="30" cy="24" r="10" fill="#fff" opacity="0.35"/><path d="M14 52 Q30 38 46 52" fill="#fff" opacity="0.3"/></svg>`;
+}
+
+/* ══════════════ DATA ══════════════ */
+const ROOMS=[
+  {id:'bv',name:'Beach Villa',tag:'Most Popular',price:'$680',desc:'A split-level villa steps from the sand, with an outdoor bathtub, private deck, and an unbroken view of the ocean horizon.',features:['Ocean View','Private Deck','Outdoor Bathtub','King Bed'],scene:'beach'},
+  {id:'ow',name:'Overwater Villa',tag:'Signature',price:'$1,240',desc:'Forty square metres of glass floor over a coral lagoon. The ocean is below you, the sky above — nothing else between.',features:['Glass Floor','Private Pool','Direct Sea Access','Sunset View'],scene:'overwater'},
+  {id:'pv',name:'Private Lagoon Villa',tag:'Ultimate',price:'$2,100',desc:'Your own enclosed lagoon. A private butler, a 12-metre pool, and a stretch of reef you will not share with anyone.',features:['Private Lagoon','Personal Butler','12m Pool','Two Bedrooms'],scene:'villa'},
+  {id:'ps',name:'Presidential Suite',tag:'Exclusive',price:'$3,800',desc:'The entire northern headland, just for you. Three bedrooms, a full chef\'s kitchen, and a helipad approach for those who prefer not to wait.',features:['3 Bedrooms','Private Chef','Helipad','Full Lagoon'],scene:'ocean'}
+];
+const ACTIVITIES=[
+  {name:'Reef Diving',desc:'Hand-guided dives through a UNESCO-protected coral system, daily at dawn.',scene:'ocean'},
+  {name:'Sunset Sailing',desc:'A two-hour dhow voyage timed to the Maldivian golden hour.',scene:'beach'},
+  {name:'Dolphin Cruise',desc:'Spinner dolphins gather at the atoll mouth every morning. We take you there.',scene:'overwater'},
+  {name:'Sea Kayaking',desc:'Open-water kayaks available at any tide. No guide required.',scene:'pool'},
+  {name:'Overwater Spa',desc:'Traditional Maldivian treatments in a glass-floor treatment room above the reef.',scene:'villa'},
+  {name:'Night Fishing',desc:'Traditional fishing by lamplight with our experienced crew.',scene:'ocean'}
+];
+const REVIEWS=[
+  {text:'We came for our honeymoon and left wondering why anyone ever stays on land. The overwater villa was the most beautiful room I have ever been inside.',name:'Anjali & Rohan P.',origin:'Mumbai, India',stars:5,bg:'#0BBFBF'},
+  {text:'I travel for work 200 days a year. Paradise Cove is the only place I have ever genuinely felt switched off. The reef walk alone was worth every rupee.',name:'Marcus K.',origin:'Frankfurt, Germany',stars:5,bg:'#C9973E'},
+  {text:'The staff somehow knew our names before we arrived. Everything — the food, the spa, the snorkelling — was exactly as described, which almost never happens.',name:'Priya S.',origin:'Singapore',stars:5,bg:'#006E7F'},
+  {text:'Four days wasn\'t enough. We booked again before we left the island. The sunset sailing is something we still talk about six months later.',name:'James & Sarah T.',origin:'London, UK',stars:5,bg:'#0BBFBF'},
+  {text:'The glass floor in the overwater villa made it impossible to sleep in. In the best way possible. I watched reef sharks for two hours at midnight.',name:'Yuki M.',origin:'Tokyo, Japan',stars:5,bg:'#C9973E'},
+  {text:'My daughter cried when we had to leave. That says everything. The dolphin cruise was the most magical thing our family has ever done.',name:'Ananya R.',origin:'Bengaluru, India',stars:5,bg:'#006E7F'}
+];
+const GALLERY_ITEMS=[
+  {scene:'beach',label:'Private Beach'},
+  {scene:'overwater',label:'Overwater Villa'},
+  {scene:'pool',label:'Infinity Pool'},
+  {scene:'villa',label:'Beach Villa'},
+  {scene:'ocean',label:'Ocean Sunset'},
+  {scene:'beach',label:'Palm Beach Walk'},
+  {scene:'pool',label:'Pool at Dusk'}
+];
+
+/* ══════════════ RENDER ══════════════ */
+function sceneHTML(scene,id=''){
+  const map={beach:beachScene,overwater:overwaterScene,pool:poolScene,villa:villaScene,ocean:oceanScene};
+  return (map[scene]||beachScene)(id);
+}
+function renderRoomCard(r,showBtn=true){
+  return `<div class="room-card" onclick="go('booking')">
+    <div class="room-visual"><span class="room-tag">${r.tag}</span>${sceneHTML(r.scene,r.id)}</div>
+    <div class="room-body">
+      <div class="room-name">${r.name}</div>
+      <div class="room-desc">${r.desc}</div>
+      <div class="room-features">${r.features.map(f=>`<span class="rf">${f}</span>`).join('')}</div>
+      <div class="room-footer">
+        <div class="room-price">${r.price}<small>/night</small></div>
+        ${showBtn?`<button class="btn-book-room" onclick="event.stopPropagation();go('booking')">Book Now</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+document.getElementById('homeRooms').innerHTML=ROOMS.slice(0,3).map(r=>renderRoomCard(r)).join('');
+document.getElementById('allRooms').innerHTML=ROOMS.map(r=>renderRoomCard(r)).join('');
+
+function renderActivity(a,id){
+  return `<div class="activity-card" onclick="go('activities')">
+    <div class="activity-visual">${sceneHTML(a.scene,id)}</div>
+    <div class="activity-overlay"></div>
+    <div class="activity-body">
+      <div class="activity-name">${a.name}</div>
+      <div class="activity-desc">${a.desc}</div>
+    </div>
+  </div>`;
+}
+document.getElementById('homeActivities').innerHTML=ACTIVITIES.slice(0,4).map((a,i)=>renderActivity(a,'ha'+i)).join('');
+document.getElementById('allActivities').innerHTML=ACTIVITIES.map((a,i)=>renderActivity(a,'aa'+i)).join('');
+
+function renderReview(r){
+  return `<div class="review-card">
+    <div class="stars">${'★'.repeat(r.stars)}</div>
+    <p>"${r.text}"</p>
+    <div class="rev-person">
+      <div class="rev-avatar">${personSVG(r.bg)}</div>
+      <div><div class="rev-name">${r.name}</div><div class="rev-origin">${r.origin}</div></div>
+    </div>
+  </div>`;
+}
+document.getElementById('homeReviews').innerHTML=REVIEWS.slice(0,3).map(renderReview).join('');
+document.getElementById('allReviews').innerHTML=REVIEWS.map(renderReview).join('');
+
+function renderGallery(targetId,items){
+  document.getElementById(targetId).innerHTML=items.map((g,i)=>`
+    <div class="g-item" onclick="openLB('${g.scene}','${g.label}',${i})">
+      ${sceneHTML(g.scene,'gal'+i)}
+      <div class="g-overlay"></div>
+      <div style="position:absolute;bottom:.9rem;left:1rem;color:var(--white);font-family:var(--ff-d);font-weight:600;font-size:.9rem;text-shadow:0 2px 8px rgba(0,0,0,.4);">${g.label}</div>
+    </div>`).join('');
+}
+renderGallery('fullGallery',GALLERY_ITEMS);
+
+/* ══════════════ LOADER ══════════════ */
+setTimeout(()=>document.getElementById('loader').classList.add('done'),1400);
+
+/* ══════════════ NAV ══════════════ */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+let mobOpen=false;
+function togMob(){mobOpen=!mobOpen;document.getElementById('mob').classList.toggle('open',mobOpen);const s=document.getElementById('ham').querySelectorAll('span');if(mobOpen){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)';}else{s[0].style.transform='';s[1].style.opacity='1';s[2].style.transform='';}}
+function closeMob(){mobOpen=false;document.getElementById('mob').classList.remove('open');const s=document.getElementById('ham').querySelectorAll('span');s[0].style.transform='';s[1].style.opacity='1';s[2].style.transform='';}
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);if(pg)pg.classList.add('active');
+  document.querySelectorAll('[data-pg]').forEach(a=>a.classList.toggle('active',a.dataset.pg===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(rev,80);
+}
+function rev(){document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight*.9)el.classList.add('in');});}
+window.addEventListener('scroll',rev);setTimeout(rev,500);
+
+/* ══════════════ LIGHTBOX ══════════════ */
+function openLB(scene,label,id){
+  document.getElementById('lb-img').innerHTML=`<div style="width:600px;max-width:90vw;height:400px;border-radius:12px;overflow:hidden;">${sceneHTML(scene,'lb'+id)}</div>`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB(){document.getElementById('lightbox').classList.remove('open');}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLB();});
+
+/* ══════════════ BOOKING DOCK ══════════════ */
+function quickSearch(){
+  const ci=document.getElementById('dock-in').value;
+  const co=document.getElementById('dock-out').value;
+  if(!ci||!co){toast('e','Select dates','Please choose check-in and check-out dates.');return;}
+  if(new Date(co)<=new Date(ci)){toast('e','Check dates','Check-out must be after check-in.');return;}
+  document.getElementById('bk-in').value=ci;document.getElementById('bk-out').value=co;
+  document.getElementById('bk-guests').value=document.getElementById('dock-guests').value;
+  go('booking');
+  toast('s','Availability found','Your dates are available — complete your booking below.');
+}
+
+/* ══════════════ BOOKING FORM ══════════════ */
+function submitBooking(){
+  const fn=document.getElementById('bk-fn').value.trim();
+  const ln=document.getElementById('bk-ln').value.trim();
+  const email=document.getElementById('bk-email').value.trim();
+  const ci=document.getElementById('bk-in').value;
+  const co=document.getElementById('bk-out').value;
+  const type=document.getElementById('bk-type').value;
+  if(!fn||!ln){toast('e','Missing name','Please enter your first and last name.');return;}
+  if(!email){toast('e','Missing email','Please enter your email address.');return;}
+  if(!ci||!co){toast('e','Select dates','Please choose check-in and check-out dates.');return;}
+  if(!type){toast('e','Select room','Please choose a room type.');return;}
+  const btn=document.getElementById('bkSubmit');btn.disabled=true;btn.textContent='Sending reservation...';
+  const bookings=JSON.parse(localStorage.getItem('pc_bookings')||'[]');
+  bookings.push({fn,ln,email,phone:document.getElementById('bk-phone').value,ci,co,type,guests:document.getElementById('bk-guests').value,notes:document.getElementById('bk-notes').value,created_at:new Date().toISOString()});
+  localStorage.setItem('pc_bookings',JSON.stringify(bookings));
+  setTimeout(()=>{
+    btn.disabled=false;btn.textContent='Confirm Reservation →';
+    ['bk-fn','bk-ln','bk-email','bk-phone','bk-in','bk-out','bk-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    document.getElementById('bk-type').value='';
+    toast('s','Reservation Received! 🌊','We will confirm your booking within 12 hours. Welcome to Paradise Cove.');
+  },1200);
+}
+
+/* ══════════════ TOAST ══════════════ */
+function toast(type,title,msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tt').textContent=title;
+  document.getElementById('tm').textContent=msg;
+  t.style.borderLeftColor=type==='s'?'var(--teal)':type==='e'?'#FF6060':'var(--gold)';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500);
+}
+</script>
+</body>
+</html>
